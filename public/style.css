@@ -344,19 +344,22 @@ button:active {
     transition: none;
   }
     }
-/* Arte da arena BDF */
+/* Fundo da arena */
 body {
-  background-image: url("/bdf-arena-bg.png") !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-  background-color: #09070e !important;
+  background: #09070e url("/bdf-arena-bg.png") center top / cover no-repeat;
+  background-attachment: scroll;
 }
 
-/* Deixa a arte visível atrás dos controles */
-.panel {
-  background: rgba(12, 7, 18, 0.78) !important;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+/* Painel transparente: os controles reais ficam sobre o fundo */
+#entry.panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Retira o brilho decorativo do painel */
+#entry.panel::before {
+  display: none;
 }
