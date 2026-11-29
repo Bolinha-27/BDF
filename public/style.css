@@ -344,3 +344,19 @@ button:active {
     transition: none;
   }
     }
+/* Arte da arena BDF */
+body {
+  background-image: url("/bdf-arena-bg.png") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-color: #09070e !important;
+}
+
+/* Deixa a arte visível atrás dos controles */
+.panel {
+  background: rgba(12, 7, 18, 0.78) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
