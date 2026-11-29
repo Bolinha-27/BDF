@@ -363,3 +363,34 @@ body {
 #entry.panel::before {
   display: none;
 }
+/* Mostrar somente a arte de fundo */
+header,
+main,
+.panel,
+button,
+input,
+select,
+label,
+.tabs,
+.actions,
+#entry,
+#room,
+#error {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #09070e !important;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("/bdf-arena-bg.png") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
