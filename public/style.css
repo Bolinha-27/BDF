@@ -394,3 +394,42 @@ body {
   background-repeat: no-repeat !important;
   background-attachment: scroll !important;
 }
+/* Fundo da arena */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #09070e;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("/bdf-arena-bg.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Mantém a interface do jogo visível */
+header,
+main,
+.panel,
+button,
+input,
+select,
+label,
+.tabs,
+.actions,
+#entry,
+#room,
+#error {
+  display: revert;
+}
+
+/* Deixa os painéis translúcidos sobre a arte */
+.panel {
+  background: rgba(12, 7, 18, 0.78);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
