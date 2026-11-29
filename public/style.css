@@ -74,6 +74,45 @@ select:focus {
     transition-duration: .01ms !important;
   }
 }
+/* Fundo escuro com brilho vermelho */
 body {
-  background: #250044 !important;
+  background:
+    radial-gradient(ellipse at top, #3a0b16 0%, #101018 65%) !important;
+}
+
+/* Painel com borda vermelha */
+.panel {
+  border: 1px solid #6d2635;
+  box-shadow: 0 12px 35px #0008, 0 0 18px #ed334522;
+  animation: panelEntrada .5s ease-out both;
+}
+
+/* Botões respondem ao toque */
+button {
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+}
+
+button:active {
+  transform: scale(.96);
+  filter: brightness(1.2);
+  box-shadow: 0 0 20px #ed334577;
+}
+
+/* Campos destacados quando selecionados */
+input:focus,
+select:focus {
+  border-color: #ed3345 !important;
+  box-shadow: 0 0 0 3px #ed334533;
+}
+
+/* Entrada suave dos painéis */
+@keyframes panelEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
