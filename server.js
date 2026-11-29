@@ -149,10 +149,10 @@ io.on("connection", socket => {
     const teamA = mcs.filter(p => p.team === "A");
     const teamB = mcs.filter(p => p.team === "B");
 
-    if (teamA.length < 1 || teamB.length < 1 || judges.length < 1) {
+    if (teamA.length < 1 || teamB.length < 1 || judges.length < 0) {
       return fail(
         socket,
-        "Para iniciar, é necessário pelo menos 1 MC em cada time e 1 jurado."
+        "Para iniciar, é necessário pelo menos 1 MC em cada time e 0 jurado."
       );
     }
 
