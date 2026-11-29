@@ -1,158 +1,45 @@
-*{box-sizing:border-box}body{margin:0;background:#101018;color:#f7f7fb;font:16px system-ui,sans-serif}header{height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#191923;border-bottom:1px solid #333} .logo{font-weight:900;letter-spacing:1px}.live{color:#8df0ad;font-size:12px;font-weight:800}main{max-width:760px;margin:28px auto;padding:0 16px}.panel{background:#1b1b27;border:1px solid #363646;border-radius:18px;padding:22px;box-shadow:0 12px 35px #0005}h1{font-size:28px;margin:0 0 22px}h2{margin:8px 0}h3{margin:22px 0 10px}label{display:block;color:#bcbccc;font-size:13px;margin:14px 0 6px}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #444456;background:#11111a;color:white;font-size:16px}.tabs,.actions{display:flex;gap:10px;margin-top:16px}.tabs button,.actions button{flex:1}.primary,.secondary,.tab{border:0;border-radius:10px;padding:13px 16px;font-weight:800;cursor:pointer}.primary{background:#ed4656;color:white}.secondary,.tab{background:#30303e;color:white}.tab.active{background:#ed4656}.muted{color:#a6a6b8;font-size:13px}.room-head{display:flex;justify-content:space-between;align-items:center}.room-head h2{font-size:28px;letter-spacing:4px}.status{padding:10px;background:#282838;border-radius:9px;color:#a8e7bb;margin:15px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.roster{background:#13131d;border:1px solid #343444;border-radius:10px;padding:12px;min-height:52px}.person{padding:7px 0;border-bottom:1px solid #30303c;font-size:14px}.person:last-child{border:0}.beat{margin-top:20px;padding:22px;text-align:center;border-radius:14px;background:linear-gradient(135deg,#35202c,#1e2a43)}.beat span{display:block;color:#c5c5d2;font-size:11px;letter-spacing:2px}.beat strong{display:block;font-size:30px;margin:8px}.beat div{color:#ddd}.actions{flex-wrap:wrap}#error{color:#ff7d88;margin:16px 4px;min-height:20px}.room-head .secondary{font-size:12px}.status strong{color:white}@media(max-width:520px){.panel{padding:17px}.columns{gap:8px}.actions{flex-direction:column}.room-head h2{font-size:23px}}
-/* Animações suaves */
-* {
-  transition: background-color .2s ease, color .2s ease,
-              border-color .2s ease, box-shadow .2s ease,
-              transform .2s ease;
-}
-
-/* Painéis da interface */
-.panel {
-  border: 1px solid #39304d;
-  border-radius: 18px;
-  box-shadow: 0 8px 28px #0005;
-  animation: panelIn .45s ease both;
-}
-
-/* Botões com resposta ao toque */
-button {
-  cursor: pointer;
-  border-radius: 12px;
-  font-weight: 700;
-  transition: transform .15s ease, filter .15s ease,
-              box-shadow .15s ease;
-}
-
-button:hover {
-  filter: brightness(1.15);
-  box-shadow: 0 0 18px #a855f755;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-/* Campos de texto */
-input,
-select {
-  border: 1px solid #443956;
-  border-radius: 10px;
-  outline: none;
-}
-
-input:focus,
-select:focus {
-  border-color: #c084fc;
-  box-shadow: 0 0 0 3px #a855f733;
-}
-
-/* Destaque para a batalha */
-.beat {
-  border: 1px solid #a855f7;
-  border-radius: 16px;
-  box-shadow: 0 0 22px #a855f722;
-}
-
-/* Entrada suave dos elementos */
-@keyframes panelIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Respeita quem prefere menos animações */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-/* Fundo escuro com brilho vermelho */
-body {
-  background:
-    radial-gradient(ellipse at top, #3a0b16 0%, #101018 65%) !important;
-}
-
-/* Painel com borda vermelha */
-.panel {
-  border: 1px solid #6d2635;
-  box-shadow: 0 12px 35px #0008, 0 0 18px #ed334522;
-  animation: panelEntrada .5s ease-out both;
-}
-
-/* Botões respondem ao toque */
-button {
-  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
-}
-
-button:active {
-  transform: scale(.96);
-  filter: brightness(1.2);
-  box-shadow: 0 0 20px #ed334577;
-}
-
-/* Campos destacados quando selecionados */
-input:focus,
-select:focus {
-  border-color: #ed3345 !important;
-  box-shadow: 0 0 0 3px #ed334533;
-}
-
-/* Entrada suave dos painéis */
-@keyframes panelEntrada {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-/* ===== VISUAL BDF: ARENA NEON ===== */
-
 :root {
-  --bg: #09070e;
-  --panel: #15111f;
   --red: #ff243f;
-  --red-dark: #8d102b;
-  --purple: #a32aff;
-  --text: #f8f4ff;
-  --muted: #b8adca;
+  --red-dark: #9b102d;
+  --purple: #a52aff;
+  --bg: #09070e;
+  --panel: #130d1c;
+  --text: #fff8ff;
+  --muted: #c3b8d0;
 }
 
-/* Fundo escuro com luzes vermelhas e roxas */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 15% 15%, #64102b66, transparent 40%),
-    radial-gradient(ellipse at 90% 75%, #5911a455, transparent 38%),
-    linear-gradient(135deg, #09070e, #180817 50%, #09070e);
-  background-size: 180% 180%;
-  animation: arenaGlow 18s ease-in-out infinite alternate;
   font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 20%, #a30c2e55, transparent 40%),
+    radial-gradient(ellipse at 90% 75%, #7215c855, transparent 42%),
+    linear-gradient(135deg, #08060d, #1c0718 50%, #08060d);
+  background-size: 200% 200%;
+  animation: arenaGlow 18s ease-in-out infinite alternate;
 }
 
 /* Cabeçalho */
 .topbar {
   min-height: 82px;
-  padding: 12px 5%;
+  padding: 10px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #09070ee8;
-  border-bottom: 1px solid #ff243f66;
-  box-shadow: 0 5px 25px #0008;
+  background: #09070eea;
+  border-bottom: 1px solid #ff243f77;
+  box-shadow: 0 5px 28px #0009;
 }
 
 .brand-logo {
@@ -160,7 +47,7 @@ body {
   height: 76px;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 0 12px #ff243f88);
+  filter: drop-shadow(0 0 14px #ff243f88);
 }
 
 .live {
@@ -176,12 +63,12 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ff304f;
-  box-shadow: 0 0 12px #ff304f;
-  animation: livePulse 1.5s infinite;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
+  animation: pulse 1.5s infinite;
 }
 
-/* Conteúdo principal */
+/* Área principal */
 main {
   width: min(100% - 28px, 760px);
   margin: 42px auto;
@@ -189,15 +76,14 @@ main {
 
 .panel {
   position: relative;
-  overflow: hidden;
-  padding: clamp(20px, 5vw, 42px);
-  background: linear-gradient(145deg, #1b1428f5, #100d18f5);
-  border: 1px solid #a32aff77;
+  padding: clamp(22px, 5vw, 42px);
+  background: linear-gradient(145deg, #1b1028f5, #0e0b16f7);
+  border: 1px solid #ff243f99;
   border-radius: 24px;
   box-shadow:
-    0 0 0 1px #ff243f22,
-    0 20px 60px #0009,
-    0 0 32px #a32aff22;
+    0 0 0 1px #a52aff33,
+    0 20px 60px #000a,
+    0 0 35px #ff243f33;
   animation: panelEnter .6s ease both;
 }
 
@@ -205,54 +91,60 @@ main {
   content: "";
   position: absolute;
   top: 0;
-  left: 10%;
-  width: 80%;
+  left: 8%;
+  width: 84%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--red), var(--purple), transparent);
-  box-shadow: 0 0 16px var(--red);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red),
+    var(--purple),
+    transparent
+  );
+  box-shadow: 0 0 18px var(--red);
 }
 
-/* Títulos */
 h1, h2, h3 {
   color: var(--text);
   text-shadow: 0 0 18px #ff243f22;
 }
 
 h1 {
-  font-size: clamp(2rem, 7vw, 3.2rem);
   margin-top: 0;
+  font-size: clamp(2rem, 7vw, 3.2rem);
   letter-spacing: -1px;
 }
 
-/* Campos */
 label {
   display: block;
   margin: 18px 0 8px;
-  color: #d8cce8;
+  color: #e6d9f3;
   font-weight: 650;
 }
 
-input,
-select {
-  box-sizing: border-box;
+/* Campos */
+input, select {
   width: 100%;
   min-height: 58px;
   padding: 14px 16px;
   color: white;
-  background: #0b0912;
-  border: 1px solid #57406c;
+  background: #09070f;
+  border: 1px solid #704b8b;
   border-radius: 13px;
   font: inherit;
 }
 
-input:focus,
-select:focus {
-  outline: none;
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px #a32aff33, 0 0 18px #a32aff33;
+input::placeholder {
+  color: #93829f;
 }
 
-/* Abas criar/entrar */
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #a52aff33, 0 0 20px #a52aff55;
+}
+
+/* Abas */
 .tabs {
   display: flex;
   gap: 12px;
@@ -262,18 +154,17 @@ select:focus {
 .tab {
   flex: 1;
   min-height: 56px;
-  color: #e8dff3;
-  background: #282333;
-  border: 1px solid #51435e;
+  color: #f0e7fa;
+  background: #292231;
+  border: 1px solid #57435f;
   border-radius: 13px;
   font-weight: 800;
 }
 
 .tab.active {
-  color: white;
-  background: linear-gradient(135deg, #ff304b, #b80d36);
-  border-color: #ff8495;
-  box-shadow: 0 0 22px #ff243f44;
+  background: linear-gradient(135deg, #ff4057, #bd0c35);
+  border-color: #ff8b9d;
+  box-shadow: 0 0 24px #ff243f55;
 }
 
 /* Botões */
@@ -286,7 +177,7 @@ button {
   border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
 }
 
 button:active {
@@ -295,18 +186,18 @@ button:active {
 }
 
 .primary {
-  background: linear-gradient(135deg, #ff4057, #c70c35);
-  border-color: #ff8596;
-  box-shadow: 0 5px 0 #7d0925, 0 0 20px #ff243f33;
+  background: linear-gradient(135deg, #ff4057, #c50c35);
+  border-color: #ff8798;
+  box-shadow: 0 5px 0 #790923, 0 0 22px #ff243f33;
 }
 
 .primary:hover {
   filter: brightness(1.12);
-  box-shadow: 0 5px 0 #7d0925, 0 0 28px #ff243f88;
+  box-shadow: 0 5px 0 #790923, 0 0 30px #ff243f88;
 }
 
 .secondary {
-  color: #f3e9ff;
+  color: #f5eaff;
   background: linear-gradient(135deg, #30213e, #1b1428);
   border-color: #9b4bca88;
 }
@@ -316,17 +207,17 @@ button:active {
   margin-top: 12px;
 }
 
-/* Informações menores */
+/* Informações */
 .muted {
   color: var(--muted);
   line-height: 1.6;
 }
 
-/* Sala e equipes */
+/* Sala de batalha */
 .room-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
 }
@@ -339,8 +230,8 @@ button:active {
 
 .columns > div {
   padding: 14px;
-  background: #0b0912aa;
-  border: 1px solid #a32aff55;
+  background: #09070faa;
+  border: 1px solid #a52aff66;
   border-radius: 14px;
 }
 
@@ -353,8 +244,8 @@ button:active {
   margin: 18px 0;
   padding: 12px;
   color: #ffb4c0;
-  background: #ff243f14;
-  border: 1px solid #ff243f55;
+  background: #ff243f18;
+  border: 1px solid #ff243f66;
   border-radius: 12px;
 }
 
@@ -362,10 +253,10 @@ button:active {
   margin: 20px 0;
   padding: 24px;
   text-align: center;
-  background: linear-gradient(145deg, #270d25, #100d18);
+  background: linear-gradient(145deg, #2b0b25, #100b17);
   border: 1px solid var(--red);
   border-radius: 18px;
-  box-shadow: 0 0 24px #ff243f22;
+  box-shadow: 0 0 26px #ff243f33;
 }
 
 .beat strong {
@@ -373,7 +264,7 @@ button:active {
   margin: 12px 0;
   color: #ff5b76;
   font-size: clamp(1.5rem, 5vw, 2.4rem);
-  text-shadow: 0 0 18px #ff243f55;
+  text-shadow: 0 0 18px #ff243f66;
 }
 
 .actions {
@@ -387,11 +278,16 @@ button:active {
   flex: 1;
 }
 
-/* Entrada dos painéis e brilho do fundo */
+/* Animações */
+@keyframes arenaGlow {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
 @keyframes panelEnter {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -399,17 +295,12 @@ button:active {
   }
 }
 
-@keyframes arenaGlow {
-  from { background-position: 0% 0%; }
-  to { background-position: 100% 100%; }
-}
-
-@keyframes livePulse {
+@keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: .45; }
+  50% { opacity: .4; }
 }
 
-/* Ajustes para celular */
+/* Celular */
 @media (max-width: 600px) {
   .topbar {
     min-height: 64px;
@@ -444,15 +335,12 @@ button:active {
   }
 }
 
-/* Respeita a preferência por menos movimento */
 @media (prefers-reduced-motion: reduce) {
-  body,
-  .panel,
-  .live-dot {
+  body, .panel, .live-dot {
     animation: none;
   }
 
   button {
     transition: none;
   }
-}
+    }
