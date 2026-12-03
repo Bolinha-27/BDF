@@ -23,7 +23,8 @@ html {
   color-scheme: dark;
 }
 
-background-color: #09070e;
+body {
+  background-color: #09070e;
 background-image:
   linear-gradient(#09070e55, #09070e88),
   url("/bdf-arena-bg.png");
