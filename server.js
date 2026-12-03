@@ -256,14 +256,14 @@ io.on("connection", socket => {
     const teamA = mcs.filter(p => p.team === "A");
     const teamB = mcs.filter(p => p.team === "B");
 
-    if (mcs.length !== 4 || teamA.length !== 2 || teamB.length !== 2) {
+    if (mcs.length !== 4 || teamA.length !== 1 || teamB.length !== 1) {
       return fail(
         socket,
         "São necessários 4 MCs: 2 na dupla A e 2 na dupla B."
       );
     }
 
-    if (judges.length !== 3) {
+    if (judges.length !== 1) {
       return fail(
         socket,
         "São necessários 3 jurados para votar no final."
