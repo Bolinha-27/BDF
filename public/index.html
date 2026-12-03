@@ -1,37 +1,131 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Duelo de Rimas</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duelo de Rimas</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="topbar">
   <img class="brand-logo" src="/bdf-logo.jpg" alt="BDF - Batalha da Fundação">
   <span class="live"><span class="live-dot"></span> ONLINE</span>
 </header>
-</header>
+
 <main>
+
 <section id="entry" class="panel">
-<h1>Entre na arena</h1>
-<label>Seu nome de MC</label><input id="playerName" maxlength="24" placeholder="Ex.: MC Relâmpago">
-<div class="tabs"><button class="tab active" data-tab="create">Criar sala</button><button class="tab" data-tab="join">Entrar na sala</button></div>
-<div id="createForm"><label>Nome da batalha</label><input id="roomName" maxlength="40" value="Batalha dos cria"><button id="createBtn" class="primary">＋ Criar sala</button></div>
-<div id="joinForm" hidden><label>Código da sala</label><input id="roomCode" maxlength="6" placeholder="ABC123"><label>Entrar como</label><select id="role"><option value="mc">MC</option><option value="judge">Jurado</option></select><button id="joinBtn" class="primary">Entrar na sala</button></div>
-<p class="muted">4 MCs • 3 jurados • 3 rounds • 20 segundos por MC</p>
+  <h1>Entre na arena</h1>
+
+  <label>Seu nome de MC</label>
+  <input id="playerName" maxlength="24" placeholder="Ex.: MC Relâmpago">
+
+  <div class="tabs">
+    <button class="tab active" data-tab="create">Criar sala</button>
+    <button class="tab" data-tab="join">Entrar na sala</button>
+  </div>
+
+  <div id="createForm">
+    <label>Nome da batalha</label>
+    <input id="roomName" maxlength="40" value="Batalha dos cria">
+    <button id="createBtn" class="primary">＋ Criar sala</button>
+  </div>
+
+  <div id="joinForm" hidden>
+    <label>Código da sala</label>
+    <input id="roomCode" maxlength="6" placeholder="ABC123">
+
+    <label>Entrar como</label>
+    <select id="role">
+      <option value="mc">MC</option>
+      <option value="judge">Jurado</option>
+    </select>
+
+    <button id="joinBtn" class="primary">Entrar na sala</button>
+  </div>
+
+  <p class="muted">4 MCs • 3 jurados • 3 rounds • 20 segundos por MC</p>
 </section>
+
 <section id="room" class="panel" hidden>
-<div class="room-head"><div><span class="muted">CÓDIGO DA SALA</span><h2 id="roomCodeView">------</h2></div><button id="copyBtn" class="secondary">Copiar convite</button></div>
-<h2 id="roomTitle"></h2><div id="status" class="status">Aguardando participantes</div>
-<div class="columns"><div><h3>🔥 Dupla A</h3><div id="teamA" class="roster"></div></div><div><h3>⚡ Dupla B</h3><div id="teamB" class="roster"></div></div></div>
-<h3>⚖️ Jurados</h3><div id="judges" class="roster"></div>
-<div id="teamControls" class="actions"><button data-team="A" class="secondary">Entrar na dupla A</button><button data-team="B" class="secondary">Entrar na dupla B</button></div>
-<div id="battleBox" hidden><div class="beat"><span>BEAT SORTEADO</span><strong id="beatName">—</strong><div>ROUND <b id="roundNum">1</b> / 3</div></div><div class="actions"><button id="nextRound" class="primary">Concluir round / avançar</button></div></div>
-<div id="voteBox" hidden><h3>Votação dos jurados</h3><p class="muted">Escolha a melhor dupla. O resultado aparece após os três votos.</p><div class="actions"><button data-vote="A" class="primary">Votar na dupla A</button><button data-vote="B" class="primary">Votar na dupla B</button></div><p id="voteCount" class="muted"></p></div>
-<div id="resultBox" hidden><h2 id="winnerText"></h2><h3>Ranking de pontos</h3><div id="ranking"></div><button id="newBattle" class="primary">Nova batalha</button></div>
-<button id="startBtn" class="primary">Iniciar batalha</button>
+
+  <div class="room-head">
+    <div>
+      <span class="muted">CÓDIGO DA SALA</span>
+      <h2 id="roomCodeView">------</h2>
+    </div>
+    <button id="copyBtn" class="secondary">Copiar convite</button>
+  </div>
+
+  <h2 id="roomTitle"></h2>
+  <div id="status" class="status">Aguardando participantes</div>
+
+  <div class="columns">
+    <div>
+      <h3>🔥 Dupla A</h3>
+      <div id="teamA" class="roster"></div>
+    </div>
+
+    <div>
+      <h3>⚡ Dupla B</h3>
+      <div id="teamB" class="roster"></div>
+    </div>
+  </div>
+
+  <h3>⚖️ Jurados</h3>
+  <div id="judges" class="roster"></div>
+
+  <div id="teamControls" class="actions">
+    <button data-team="A" class="secondary">Entrar na dupla A</button>
+    <button data-team="B" class="secondary">Entrar na dupla B</button>
+  </div>
+
+  <div id="battleBox" hidden>
+
+    <div class="beat">
+      <span>BEAT SORTEADO</span>
+      <strong id="beatName">—</strong>
+      <div>ROUND <b id="roundNum">1</b> / 3</div>
+    </div>
+
+    <h2 id="turnName" class="turn-name">Preparando batalha...</h2>
+    <div id="turnTimer" class="turn-timer">20s</div>
+
+  </div>
+
+  <div id="voteBox" hidden>
+    <h3>Votação dos jurados</h3>
+    <p class="muted">Escolha a melhor dupla. O resultado aparece após os três votos.</p>
+
+    <div class="actions">
+      <button data-vote="A" class="primary">Votar na dupla A</button>
+      <button data-vote="B" class="primary">Votar na dupla B</button>
+    </div>
+
+    <p id="voteCount" class="muted"></p>
+  </div>
+
+  <div id="resultBox" hidden>
+    <h2 id="winnerText"></h2>
+    <h3>Ranking de pontos</h3>
+    <div id="ranking"></div>
+    <button id="newBattle" class="primary">Nova batalha</button>
+  </div>
+
+  <button id="startBtn" class="primary">Iniciar batalha</button>
+
 </section>
+
 <div id="error" role="alert"></div>
+
 </main>
-<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
-</body></html>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
+
+HTML
