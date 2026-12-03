@@ -95,13 +95,13 @@ function startTurn(room, index) {
 
     room.timer = null;
 
-    // Próximo MC do mesmo round
-    if (index < 3) {
+    // Próximo MC do round
+    if (index < room.battleLineup.length - 1) {
       startTurn(room, index + 1);
       return;
     }
 
-    // Fim do round: começa o próximo
+    // Próximo round
     if (room.round < 3) {
       room.round++;
       room.beat = randomBeat();
@@ -109,7 +109,7 @@ function startTurn(room, index) {
       return;
     }
 
-    // Fim do terceiro round: libera votação
+    // Fim dos 3 rounds: votação
     room.status = "voting";
     room.currentTurn = null;
     room.turnEndsAt = null;
@@ -257,32 +257,35 @@ io.on("connection", socket => {
     const teamB = mcs.filter(p => p.team === "B");
 
     if (teamA.length < 1 || teamB.length < 1) {
-  return fail(
-    socket,
-    "É necessário pelo menos 1 MC em cada dupla."
-  );
-}
-
-if (judges.length < 1) {
-  return fail(
-    socket,
-    "É necessário pelo menos 1 jurado para votar no final."
-  );
-}
-      );
+      return fail(socket, "É necessário pelo menos 1 MC em cada dupla.");
     }
 
-    // Ordem: A1, B1, A2, B2
-    room.battleLineup = [
-      teamA[0],
-      teamB[0],
-      teamA[1],
-      teamB[1]
-    ].map(p => ({
-      id: p.id,
-      name: p.name,
-      team: p.team
-    }));
+    if (judges.length < 1) {
+      return fail(socket, "É necessário pelo menos 1 jurado para votar no final.");
+    }
+
+    // Ordem alternada: A1, B1, A2, B2
+    room.battleLineup = [];
+
+    const maxPlayers = Math.max(teamA.length, teamB.length);
+
+    for (let i = 0; i < maxPlayers; i++) {
+      if (teamA[i]) {
+        room.battleLineup.push({
+          id: teamA[i].id,
+          name: teamA[i].name,
+          team: "A"
+        });
+      }
+
+      if (teamB[i]) {
+        room.battleLineup.push({
+          id: teamB[i].id,
+          name: teamB[i].name,
+          team: "B"
+        });
+      }
+    }
 
     room.status = "battle";
     room.round = 1;
@@ -294,13 +297,8 @@ if (judges.length < 1) {
     startTurn(room, 0);
   });
 
-  // AVANÇO AUTOMÁTICO DOS ROUNDS:
-  // O servidor controla os 20 segundos de cada MC.
-  // Este evento manual não é mais necessário.
-
-  socket.on("battle:next-round", () => {
-    // Ignora cliques manuais para não interromper o cronômetro.
-  });
+  // AVANÇO MANUAL DESATIVADO
+  socket.on("battle:next-round", () => {});
 
   // VOTAÇÃO DOS JURADOS
   socket.on("vote:cast", team => {
@@ -317,7 +315,6 @@ if (judges.length < 1) {
       return fail(socket, "Somente os jurados podem votar.");
     }
 
-    // Cada jurado pode votar uma vez
     if (room.votes[socket.id]) {
       return fail(socket, "Você já registrou seu voto.");
     }
@@ -329,14 +326,9 @@ if (judges.length < 1) {
       p => p.role === "judge"
     );
 
-    if (judges.length === 3 && judges.every(j => room.votes[j.id])) {
-      const a = Object.values(room.votes).filter(
-        v => v === "A"
-      ).length;
-
-      const b = Object.values(room.votes).filter(
-        v => v === "B"
-      ).length;
+    if (judges.length > 0 && judges.every(j => room.votes[j.id])) {
+      const a = Object.values(room.votes).filter(v => v === "A").length;
+      const b = Object.values(room.votes).filter(v => v === "B").length;
 
       room.winner = a === b ? "Empate" : a > b ? "A" : "B";
 
@@ -370,10 +362,7 @@ if (judges.length < 1) {
 
     if (!room) return;
 
-    room.players = room.players.filter(
-      p => p.id !== socket.id
-    );
-
+    room.players = room.players.filter(p => p.id !== socket.id);
     delete room.votes[socket.id];
 
     if (!room.players.length) {
